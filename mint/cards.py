@@ -1,9 +1,11 @@
 """The cards. Each function returns one self-contained SVG. Without animation, each shows its final state."""
+import json
 import math
 import random
 from dataclasses import dataclass
 from datetime import date, timedelta
 from html import escape
+from pathlib import Path
 
 from .type import measure, text
 
@@ -155,30 +157,42 @@ def assay(a, languages, label, title):
     return svg(840, 246, title, css, body, a.ink)
 
 
+# Logo outlines on a 24 by 24 grid, from Simple Icons (CC0).
+ICONS = json.loads(Path(__file__).with_name("icons.json").read_text())
+
 BENCH = [
-    "Ts TypeScript,Rs Rust,Py Python,Jv Java,Kt Kotlin,Go Go,C C and C++,Sh Bash",
-    "Sb Spring Boot,Ne NestJS,Nx Next.js,Re React,Fy Fastify,Ex Express,Fl Flask,Tw Tailwind",
-    "Pg PostgreSQL,Rd Redis,Mg MongoDB,Kf Kafka,Rq RabbitMQ,Gq GraphQL,Gr gRPC,Tr tRPC",
-    "Dk Docker,K8 Kubernetes,Pm Prometheus,Gf Grafana,Ng Nginx,Aw AWS,Tc Testcontainers,Ub Ubuntu",
+    "typescript Ts TypeScript,rust Rs Rust,python Py Python,openjdk Jv Java,kotlin Kt Kotlin,go Go Go,cplusplus C C and C++,gnubash Sh Bash",
+    "springboot Sb Spring Boot,nestjs Ne NestJS,nextdotjs Nx Next.js,react Re React,fastify Fy Fastify,express Ex Express,flask Fl Flask,tailwindcss Tw Tailwind",
+    "postgresql Pg PostgreSQL,redis Rd Redis,mongodb Mg MongoDB,apachekafka Kf Kafka,rabbitmq Rq RabbitMQ,graphql Gq GraphQL,trpc Tr tRPC,mqtt Mq MQTT",
+    "docker Dk Docker,kubernetes K8 Kubernetes,prometheus Pm Prometheus,grafana Gf Grafana,nginx Ng Nginx,amazonwebservices Aw AWS,ubuntu Ub Ubuntu,git Gt Git",
+    "pytorch Pt PyTorch,claude Cl Claude,huggingface Hf Hugging Face,bun Bn Bun,vite Vt Vite,figma Fg Figma,godotengine Gd Godot,arduino Ar Arduino",
 ]
 
 
 def bench(a, title):
-    """The tools as a periodic table, one family per row."""
-    skins = [(a.field, a.ink), (a.light, a.ink), (a.deep, "#fff"), ("#2e281b", PAPER)]
+    """The tools as a periodic table. Logos engrave themselves, then a wave flips each tile to its symbol and back."""
+    skins = [(a.field, a.ink), (a.light, a.ink), (a.deep, "#fff"), ("#2e281b", a.field), (PAPER, a.ink)]
     css = ("@keyframes set{from{opacity:0;transform:translateY(-26px)}}.e{animation:set .6s cubic-bezier(.16,1,.3,1) backwards}"
-           "@keyframes pass{0%,8%,to{opacity:0}3%{opacity:.6}}.g{opacity:0;animation:pass 8s linear infinite}")
+           "@keyframes engrave{0%{stroke-dashoffset:100;fill-opacity:0}65%{stroke-dashoffset:0;fill-opacity:0}to{stroke-dashoffset:0;fill-opacity:1}}"
+           ".l{stroke-width:.45;stroke-dasharray:100;animation:engrave 2.2s ease-out backwards}"
+           "@keyframes front{0%,to{transform:none}3%,17%{transform:scaleX(0)}20%{transform:none}}"
+           "@keyframes back{0%,3%{transform:scaleX(0)}6%,14%{transform:none}17%,to{transform:scaleX(0)}}"
+           ".f,.k{transform-box:fill-box;transform-origin:center;animation:front 11s ease-in-out infinite}.k{transform:scaleX(0);animation-name:back}")
     body = ""
     for r, row in enumerate(BENCH):
         fill, ink = skins[r]
         for c, item in enumerate(row.split(",")):
-            sym, name = item.split(" ", 1)
-            x, y = 14 + c * 102, 14 + r * 102
-            size = min(14, 14 * 86 / measure(name, 14, 600, 88))
-            body += (f'<g class="e" style="animation-delay:{.05 * (r * 2 + c):.2f}s"><rect x="{x}" y="{y}" width="98" height="98" fill="{fill}"/>'
-                     + text(sym, x + 9, y + 57, 44, ink, 800, 104) + text(name, x + 9, y + 84, size, ink, 600, 88)
-                     + f'<rect class="g" style="animation-delay:{2 + .22 * (r + c):.2f}s" x="{x}" y="{y}" width="98" height="98" fill="#fff"/></g>')
-    return svg(840, 432, title, css, body, a.ink)
+            icon, sym, name = item.split(" ", 2)
+            x, y = 14 + c * 102, 14 + r * 114
+            size = min(14, 14 * 84 / measure(name, 14, 600, 88))
+            start, wave = .05 * (r * 2 + c), 4.5 + .28 * (r + c)
+            body += (f'<g class="e" style="animation-delay:{start:.2f}s">'
+                     f'<g class="f" style="animation-delay:{wave:.2f}s"><rect x="{x}" y="{y}" width="98" height="110" fill="{fill}"/>'
+                     f'<g transform="translate({x + 24} {y + 20}) scale(2.1)"><path class="l" pathLength="100" style="animation-delay:{start + .3:.2f}s" fill="{ink}" stroke="{ink}" d="{ICONS[icon]}"/></g>'
+                     + text(name, x + 49, y + 97, size, ink, 600, 88, "middle") + "</g>"
+                     f'<g class="k" style="animation-delay:{wave:.2f}s"><rect x="{x}" y="{y}" width="98" height="110" fill="{ink}"/>'
+                     + text(sym, x + 49, y + 73, 52, fill, 850, 104, "middle") + "</g></g>")
+    return svg(840, 594, title, css, body, a.ink)
 
 
 # Project cards. Each motif acts out what the project does, inside a 412 by 124 stage.

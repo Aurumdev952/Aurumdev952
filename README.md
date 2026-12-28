@@ -17,7 +17,7 @@ I'm Benjamin. My username starts with *aurum*, Latin for gold, so this profile i
 
 <img src="assets/github/assay.svg" width="100%" alt="The languages my public repositories are written in, as shares of one gold bar.">
 
-<img src="assets/github/bench.svg" width="100%" alt="My tools as a periodic table. Languages: TypeScript, Rust, Python, Java, Kotlin, Go, C and C++, Bash. Frameworks: Spring Boot, NestJS, Next.js, React, Fastify, Express, Flask, Tailwind. Data and messaging: PostgreSQL, Redis, MongoDB, Kafka, RabbitMQ, GraphQL, gRPC, tRPC. Operations: Docker, Kubernetes, Prometheus, Grafana, Nginx, AWS, Testcontainers, Ubuntu.">
+<img src="assets/github/bench.svg" width="100%" alt="My tools as a periodic table of logos. Languages: TypeScript, Rust, Python, Java, Kotlin, Go, C and C++, Bash. Frameworks: Spring Boot, NestJS, Next.js, React, Fastify, Express, Flask, Tailwind. Data and messaging: PostgreSQL, Redis, MongoDB, Kafka, RabbitMQ, GraphQL, tRPC, MQTT. Operations: Docker, Kubernetes, Prometheus, Grafana, Nginx, AWS, Ubuntu, Git. AI and craft: PyTorch, Claude, Hugging Face, Bun, Vite, Figma, Godot, Arduino.">
 
 Find me at [ishbenjamin.is-a.dev](https://ishbenjamin.is-a.dev), or see the [rose gold edition on GitLab](https://gitlab.com/Aurumdev952).
 

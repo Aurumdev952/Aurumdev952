@@ -52,7 +52,7 @@ def cards(d):
     yield "hero", c.hero(a, "Benjamin", ["Software engineer in Rwanda.", "Backend, systems, applied AI."], "Au, element 79. Benjamin, software engineer in Rwanda. A turning model of a gold atom.")
     yield "skyline", c.skyline(a, d["days"], "contributions in the last 52 weeks", years(d["days"]), f"{total:,} GitHub contributions in the last 52 weeks, drawn as a skyline of gold bars.")
     yield "assay", c.assay(a, d["languages"], f"What {d['repos']} public repositories are made of", "Languages by code size: " + ", ".join(f"{k} {v}%" for k, v in d["languages"]))
-    yield "bench", c.bench(a, "Tools as a periodic table: languages, frameworks, data and messaging, operations.")
+    yield "bench", c.bench(a, "Tools as a periodic table: languages, frameworks, data and messaging, operations, AI and craft.")
     for slug, *card in (
         ("early-signals", "Early Signals", ["Gastric cancer surveillance for", "Rwanda, on synthetic records."], "TypeScript", c._pulse),
         ("gitstars", "gitstars", ["Your GitHub stars as a 3D galaxy", "you can fly through and search."], "TypeScript", c._galaxy),
